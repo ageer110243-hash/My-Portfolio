@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Premium Deep Cyber Base Colors */
+  --bg-color: #08071a;           /* Pure dynamic velvet cosmic dark */
+  --primary-color: #00E5FF;      /* Cyber Neon Cyan */
+  --secondary-color: #8B5CF6;    /* Premium Amethyst Purple */
+  --accent-color: #38BDF8;       /* Subtle Electric Sky Blue */
+  
+  /* Text Typography Systems */
+  --text-color: #FFFFFF;          /* Bright clean headers */
+  --text-muted: #94A3B8;         /* Crisp slate description text */
+  
+  /* Glassmorphism Configuration Layers */
+  --glass-bg: rgba(255, 255, 255, 0.02); /* Pure glass transparency factor */
+  --glass-border: rgba(255, 255, 255, 0.06);
+  
+  /* Font Stacks */
+  --font-primary: 'Poppins', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+}
+
+/* Global Elements Master Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Custom Selection Highlight Overlay */
+::selection {
+  background: rgba(0, 229, 255, 0.15);
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Glassmorphic Advanced Grid Engine
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 229, 255, 0.1);
+  transform: translateY(-6px);
+}
+
+/* ==========================================================================
+   Premium Interactive Glow Buttons
+   ========================================================================== */
+.btn-premium {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #000000;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 229, 255, 0.25);
+}
+
+.btn-premium:hover {
+  transform: translateY(-3px);
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* ==========================================================================
+   Global Layout & Responsive Core Helpers (For grids & spacing)
+   ========================================================================== */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .glass-card {
+    padding: 20px;
+  }
+}
+
+/* ==========================================================================
+   Global High-End Animation Keyframes
+   ========================================================================== */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
+  100% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+}
+
+@keyframes rotateBorder {
+  100% { transform: rotate(360deg); }
+}
