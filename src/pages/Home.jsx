@@ -77,7 +77,7 @@ export default function Home() {
         <div style={{ flex: '1', display: 'flex', justifyContent: 'center', alignItems: 'center', minWidth: '280px' }} className="hero-img-container">
           <div style={{ position: 'relative', width: 'clamp(260px, 35vw, 380px)', height: 'clamp(260px, 35vw, 380px)', borderRadius: '50%', padding: '12px', background: 'linear-gradient(135deg, rgba(0,229,255,0.25), rgba(139,92,246,0.25))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: '#09071f', overflow: 'hidden' }}>
-              <img src="public/hero.png" alt="Alamgeer" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.88 }} />
+              <img src="/hero.png" alt="Alamgeer" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.88 }} />
             </div>
             <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 3, repeat: Infinity }} style={{ position: 'absolute', top: '10px', right: '0px', background: '#0a0d22', padding: '12px', borderRadius: '14px', border: '1px solid rgba(0,229,255,0.2)', fontSize: '1.6rem', display: 'flex' }}><FaHtml5 style={{ color: '#E34F26' }} /></motion.div>
             <motion.div animate={{ y: [0, 12, 0] }} transition={{ duration: 3.6, repeat: Infinity }} style={{ position: 'absolute', bottom: '40px', left: '-15px', background: '#0a0d22', padding: '12px', borderRadius: '14px', border: '1px solid rgba(0,229,255,0.2)', fontSize: '1.6rem', display: 'flex' }}><FaCss3Alt style={{ color: '#1572B6' }} /></motion.div>
