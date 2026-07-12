@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import { FaEnvelope, FaFacebook, FaGithub, FaLinkedin, FaLinkedinIn,} from 'react-icons/fa';
+
 
 export default function Footer() {
   // Interactive CSS effects inject karne ke liye
@@ -86,19 +88,19 @@ export default function Footer() {
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {/* GitHub */}
             <a href="https://github.com" target="_blank" rel="noreferrer" className="social-box" title="GitHub">
-              <span style={{ fontSize: '1.2rem' }}>🐙</span>
+              <span style={{ fontSize: '1.2rem' }}><FaGithub/></span>
             </a>
             {/* LinkedIn */}
             <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="social-box" title="LinkedIn">
-              <span style={{ fontSize: '1.1rem' }}>💼</span>
+              <span style={{ fontSize: '1.1rem' }}><FaLinkedinIn/></span>
             </a>
             {/* Facebook / Alternate */}
             <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-box" title="Facebook">
-              <span style={{ fontSize: '1.2rem' }}>🌐</span>
+              <span style={{ fontSize: '1.2rem' }}><FaFacebook/></span>
             </a>
             {/* Email */}
             <a href="mailto:your-email@example.com" className="social-box" title="Email">
-              <span style={{ fontSize: '1.1rem' }}>✉️</span>
+              <span style={{ fontSize: '1.1rem' }}><FaEnvelope/></span>
             </a>
           </div>
         </div>
