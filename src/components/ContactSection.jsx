@@ -7,8 +7,8 @@ export default function ContactSection() {
     { label: "EMAIL", value: "ageer110243@gmail.com", icon: <FaEnvelope />, color: '#00E5FF' },
     { label: "PHONE", value: "+92 306 3230434", icon: <FaPhone />, color: '#38BDF8' },
     { label: "LOCATION", value: "Pakistan", icon: <FaMapMarkerAlt />, color: '#A78BFA' },
-    { label: "GITHUB", value: "github.com/alamgeer", icon: <FaGithub />, color: '#F472B6' },
-    { label: "LINKEDIN", value: "linkedin.com/in/alam geer", icon: <FaLinkedin />, color: '#60A5FA' },
+    { label: "GITHUB", value: " github.com/ageer110243-hash", icon: <FaGithub />, color: '#F472B6' },
+    { label: "LINKEDIN", value: "alam geer", icon: <FaLinkedin />, color: '#60A5FA' },
   ];
 
   return (

@@ -36,85 +36,88 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav style={{
-      position: 'fixed',
-      top: 0,
+    
+  <nav style={{
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    padding: '15px 6%',
+    background: 'var(--glass-bg)',
+    backdropFilter: 'blur(16px)',
+    WebkitBackdropFilter: 'blur(16px)',
+    borderBottom: '1px solid var(--glass-border)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    zIndex: 999,
+    boxSizing: 'border-box'
+  }}>
+
+    {/* 🌌 Premium Theme Logo */}
+    <Link to="/" onClick={() => setMobileOpen(false)} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
+      <div style={{
+        background: 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))',
+        width: '36px',
+        height: '36px',
+        borderRadius: '9px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontWeight: 'bold',
+        fontSize: '1.15rem',
+        color: '#fff'
+      }}>
+        A
+      </div>
+      <span style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.5px' }}>
+        Alamgeer
+      </span>
+    </Link>
+
+    {/* 💻 Desktop Menu Links */}
+    <div className="nav-desktop-links" style={{ display: 'flex', gap: '30px' }}>
+      <Link to="/" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Home</Link>
+      <Link to="/about" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>About</Link>
+      <Link to="/skills" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Skills</Link>
+      <Link to="/projects" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Projects</Link>
+      <Link to="/resume" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Resume</Link>
+      <Link to="/contact" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Contact</Link>
+    </div>
+
+    {/* 📱 Responsive Hamburger Icon Button */}
+    <div 
+      className="nav-hamburger-icon" 
+      style={{ cursor: 'pointer', color: '#fff', fontSize: '1.5rem', display: 'none', zIndex: 1000 }}
+      onClick={() => setMobileOpen(!mobileOpen)}
+    >
+      {mobileOpen ? <FaTimes /> : <FaBars />}
+    </div>
+
+    {/* 📱 Mobile Dropdown Panel Drawer */}
+    <div style={{
+      display: mobileOpen ? 'flex' : 'none',
+      flexDirection: 'column',
+      position: 'absolute',
+      top: '100%',
       left: 0,
       width: '100%',
-      padding: '15px 6%',
-      background: 'rgba(5, 8, 22, 0.95)',
-      backdropFilter: 'blur(12px)',
+      background: 'var(--glass-bg)',
+      backdropFilter: 'blur(20px)',
+      WebkitBackdropFilter: 'blur(20px)',
       borderBottom: '1px solid var(--glass-border)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      zIndex: 999,
-      boxSizing: 'border-box'
+      padding: '25px 6%',
+      gap: '20px',
+      boxSizing: 'border-box',
+      zIndex: 998
     }}>
-      
-      {/* 🅰️ Premium Theme Logo (Exactly like Footer Setup) */}
-      <Link to="/" onClick={() => setMobileOpen(false)} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{ 
-          background: 'linear-gradient(135deg, #00E5FF, #8B5CF6)', 
-          width: '36px', 
-          height: '36px', 
-          borderRadius: '9px', 
-          display: 'flex', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          fontWeight: 'bold', 
-          fontSize: '1.15rem', 
-          color: '#000' 
-        }}>
-          A
-        </div>
-        <span style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.5px' }}>
-          Alamgeer
-        </span>
-      </Link>
+      <Link to="/" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Home</Link>
+      <Link to="/about" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>About</Link>
+      <Link to="/skills" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Skills</Link>
+      <Link to="/projects" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Projects</Link>
+      <Link to="/resume" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Resume</Link>
+      <Link to="/contact" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff' }}>Contact</Link>
+    </div>
 
-      {/* 💻 Desktop Menu Links */}
-      <div className="nav-desktop-links" style={{ display: 'flex', gap: '30px' }}>
-        <Link to="/" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>Home</Link>
-        <Link to="/about" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>About</Link>
-        <Link to="/skills" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>Skills</Link>
-        <Link to="/projects" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>Projects</Link>
-        <Link to="/resume" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>Resume</Link>
-        <Link to="/contact" className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontWeight: 500 }}>Contact</Link>
-      </div>
-
-      {/* 📱 Responsive Hamburger/Cross Icon Button */}
-      <div 
-        className="nav-hamburger-icon"
-        style={{ cursor: 'pointer', color: '#fff', fontSize: '1.5rem', display: 'none', zIndex: 1000 }}
-        onClick={() => setMobileOpen(!mobileOpen)}
-      >
-        {mobileOpen ? <FaTimes /> : <FaBars />}
-      </div>
-
-      {/* 📱 Mobile Dropdown Panel Drawer */}
-      <div style={{
-        display: mobileOpen ? 'flex' : 'none',
-        flexDirection: 'column',
-        position: 'absolute',
-        top: '100%',
-        left: 0,
-        width: '100%',
-        background: 'rgba(5, 8, 22, 0.98)',
-        borderBottom: '1px solid var(--glass-border)',
-        padding: '25px 6%',
-        gap: '20px',
-        boxSizing: 'border-box',
-        zIndex: 998
-      }}>
-        <Link to="/" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>Home</Link>
-        <Link to="/about" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>About</Link>
-        <Link to="/skills" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>Skills</Link>
-        <Link to="/projects" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>Projects</Link>
-        <Link to="/resume" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>Resume</Link>
-        <Link to="/contact" onClick={() => setMobileOpen(false)} className="nav-item-link" style={{ textDecoration: 'none', color: '#fff', fontSize: '1.05rem' }}>Contact</Link>
-      </div>
-
-    </nav>
-  );
-}
+  </nav>
+);}

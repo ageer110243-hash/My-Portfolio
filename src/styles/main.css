@@ -1,19 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
-
 :root {
-  /* Premium Deep Cyber Base Colors */
-  --bg-color: #08071a;           /* Pure dynamic velvet cosmic dark */
-  --primary-color: #00E5FF;      /* Cyber Neon Cyan */
-  --secondary-color: #8B5CF6;    /* Premium Amethyst Purple */
-  --accent-color: #38BDF8;       /* Subtle Electric Sky Blue */
+  /* 🚀 Retro Synthwave Deep Base Colors */
+  --bg-color: #0b051e !important;;           /* Deep violet-blue cosmic space void */
+  --primary-color: #ff007f;      /* Hot Synthwave Neon Pink */
+  --secondary-color: #8A2BE2;    /* Electric Neon Purple */
+  --accent-color: #FF00FF;       /* Bright Fuchsia/Magenta highlight */
   
   /* Text Typography Systems */
   --text-color: #FFFFFF;          /* Bright clean headers */
-  --text-muted: #94A3B8;         /* Crisp slate description text */
+  --text-muted: #b3a8e8;         /* Soft lavender-grey text descriptions */
   
-  /* Glassmorphism Configuration Layers */
-  --glass-bg: rgba(255, 255, 255, 0.02); /* Pure glass transparency factor */
-  --glass-border: rgba(255, 255, 255, 0.06);
+  /* Glassmorphism Synthwave Configuration Layers */
+  --glass-bg: rgba(20, 24, 60, 0.55); /* Translucent purple-tint factor */
+  --glass-border: rgba(255, 0, 127, 0.15); /* Soft pink neon wireframe edge */
   
   /* Font Stacks */
   --font-primary: 'Poppins', sans-serif;
@@ -38,12 +37,12 @@ body {
 
 /* Custom Selection Highlight Overlay */
 ::selection {
-  background: rgba(0, 229, 255, 0.15);
+  background: rgba(255, 0, 127, 0.2);
   color: var(--primary-color);
 }
 
 /* ==========================================================================
-   Glassmorphic Advanced Grid Engine
+   Glassmorphic Advanced Grid Engine (Synthwave Styled)
    ========================================================================== */
 .glass-card {
   background: var(--glass-bg);
@@ -53,21 +52,25 @@ body {
   border-radius: 20px;
   padding: 30px;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  /* Synthwave dynamic dual shadow engine */
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 
+              0 0 15px rgba(138, 43, 226, 0.05);
 }
 
 .glass-card:hover {
-  border-color: rgba(0, 229, 255, 0.4);
-  box-shadow: 0 20px 40px rgba(0, 229, 255, 0.1);
+  /* Border transitions into neon pink grid lines on hover */
+  border-color: rgba(255, 0, 127, 0.5);
+  box-shadow: 0 20px 40px rgba(255, 0, 127, 0.2), 
+              0 0 20px rgba(138, 43, 226, 0.2);
   transform: translateY(-6px);
 }
 
 /* ==========================================================================
-   Premium Interactive Glow Buttons
+   Premium Interactive Glow Buttons (Synthwave Styled)
    ========================================================================== */
 .btn-premium {
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-  color: #000000;
+  color: #FFFFFF; /* Light text works beautifully on dark synth gradients */
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.95rem;
@@ -82,17 +85,17 @@ body {
   justify-content: center;
   gap: 10px;
   text-decoration: none;
-  box-shadow: 0 4px 15px rgba(0, 229, 255, 0.25);
+  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.35);
 }
 
 .btn-premium:hover {
   transform: translateY(-3px);
   color: #FFFFFF !important;
-  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 10px 25px rgba(255, 0, 255, 0.5); /* Deep neon hover aura */
 }
 
 /* ==========================================================================
-   Global Layout & Responsive Core Helpers (For grids & spacing)
+   Global Layout & Responsive Core Helpers
    ========================================================================== */
 .portfolio-grid {
   display: grid;
@@ -112,12 +115,12 @@ body {
 }
 
 /* ==========================================================================
-   Global High-End Animation Keyframes
+   Global High-End Animation Keyframes (Synthwave Tint)
    ========================================================================== */
 @keyframes pulseGlow {
-  0% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
-  50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.5); }
-  100% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); }
+  0% { box-shadow: 0 0 15px rgba(255, 0, 127, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(138, 43, 226, 0.5); }
+  100% { box-shadow: 0 0 15px rgba(255, 0, 127, 0.2); }
 }
 
 @keyframes rotateBorder {
