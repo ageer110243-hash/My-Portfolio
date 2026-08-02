@@ -18,16 +18,17 @@ export default function Resume() {
         transition: all 0.4s ease;
       }
       .resume-summary-card:hover {
-        transform: scale(1.02) !important;
-        background: rgba(255, 255, 255, 0.04) !important;
-        border-color: rgba(0, 229, 255, 0.3) !important;
+        transform: translateY(-4px) !important;
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 14px 30px -14px rgba(var(--accent-rgb), 0.3) !important;
       }
       .tech-badge-item {
         transition: all 0.2s ease;
       }
       .tech-badge-item:hover {
-        background: #00E5FF !important;
-        color: #000 !important;
+        background: var(--accent-color) !important;
+        color: #fff !important;
+        border-color: var(--accent-color) !important;
         transform: translateY(-2px);
       }
     `;
@@ -42,48 +43,48 @@ export default function Resume() {
   ];
 
   return (
-    <div style={{ background: '#09061f', color: '#fff', minHeight: '100vh', paddingBottom: '80px', animation: 'fadeInUp 0.8s ease-out' }}>
-      
-      {/* 📥 Main Component with the inner document preview */}
+    <div style={{ background: 'var(--bg-color)', color: 'var(--text-color)', minHeight: '100vh', paddingBottom: '80px', animation: 'fadeInUp 0.8s ease-out' }}>
+
+      {/* Main Component with the inner document preview */}
       <div className="cv-mockup-frame">
         <ResumeSection />
       </div>
 
-      {/* 📊 Summary Blocks */}
-      <div style={{ padding: '0 6%', maxWidth: '850px', margin: '-20px auto 0 auto', position: 'relative', zIndex: 1 }}>
-        
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px', marginBottom: '40px' }}>
-          
+      {/* Summary Blocks */}
+      <div className="container" style={{ maxWidth: '850px', marginTop: '-20px', position: 'relative', zIndex: 1 }}>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '22px', marginBottom: '30px' }}>
+
           {/* Objective */}
-          <div className="resume-summary-card" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)', borderRadius: '20px', padding: '30px', backdropFilter: 'blur(8px)' }}>
-            <h4 style={{ color: '#00E5FF', fontWeight: 700, margin: '0 0 12px 0', fontSize: '1.15rem' }}>🎯 Career Objective</h4>
-            <p style={{ color: '#94A3B8', fontSize: '0.92rem', lineHeight: '1.6', margin: 0 }}>
+          <div className="resume-summary-card glass-card" style={{ padding: '28px' }}>
+            <h4 style={{ color: 'var(--accent-color)', fontWeight: 700, margin: '0 0 12px 0', fontSize: '1.1rem' }}>🎯 Career Objective</h4>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', margin: 0 }}>
               Motivated IT Student and Front-End/MERN Stack Developer aiming to secure an internship or freelance role to build high-performance web solutions.
             </p>
           </div>
 
           {/* Education */}
-          <div className="resume-summary-card" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)', borderRadius: '20px', padding: '30px', backdropFilter: 'blur(8px)' }}>
-            <h4 style={{ color: '#8B5CF6', fontWeight: 700, margin: '0 0 12px 0', fontSize: '1.15rem' }}>🎓 Education</h4>
-            <h5 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '1rem' }}>Information Technology Track</h5>
-            <p style={{ color: '#94A3B8', fontSize: '0.88rem', margin: '0 0 10px 0' }}>University Academic Level</p>
-            <p style={{ color: '#cbd5e1', fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
+          <div className="resume-summary-card glass-card" style={{ padding: '28px' }}>
+            <h4 style={{ color: 'var(--primary-color)', fontWeight: 700, margin: '0 0 12px 0', fontSize: '1.1rem' }}>🎓 Education</h4>
+            <h5 style={{ color: 'var(--text-color)', margin: '0 0 4px 0', fontSize: '1rem' }}>Information Technology Track</h5>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0 0 10px 0' }}>University Academic Level</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0, lineHeight: '1.5' }}>
               Focused on core computer networks setups, algorithmic implementations, and robust software logics.
             </p>
           </div>
         </div>
 
-        {/* Skill matrix grid with badge transformation logic */}
-        <div style={{ background: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.04)', borderRadius: '20px', padding: '30px' }}>
-          <h4 style={{ color: '#fff', fontWeight: 700, margin: '0 0 20px 0', fontSize: '1.25rem', textAlign: 'center' }}>⚙️ Technical Skillset Summary</h4>
-          
+        {/* Skill matrix */}
+        <div className="glass-card" style={{ padding: '30px' }}>
+          <h4 style={{ color: 'var(--text-color)', fontWeight: 700, margin: '0 0 20px 0', fontSize: '1.2rem', textAlign: 'center' }}>⚙️ Technical Skillset Summary</h4>
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {skillsSummary.map((skillBox, i) => (
-              <div key={i} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: '15px', borderBottom: i !== skillsSummary.length - 1 ? '1px solid rgba(255, 255, 255, 0.03)' : 'none', paddingBottom: i !== skillsSummary.length - 1 ? '15px' : '0' }}>
-                <span style={{ color: '#00E5FF', fontWeight: 600, fontSize: '0.95rem', minWidth: '130px' }}>{skillBox.category}:</span>
+              <div key={i} style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: '15px', borderBottom: i !== skillsSummary.length - 1 ? '1px solid var(--border-color)' : 'none', paddingBottom: i !== skillsSummary.length - 1 ? '15px' : '0' }}>
+                <span style={{ color: 'var(--accent-color)', fontWeight: 600, fontSize: '0.92rem', minWidth: '130px' }}>{skillBox.category}:</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {skillBox.items.map((tech, idx) => (
-                    <span key={idx} className="tech-badge-item" style={{ background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.06)', color: '#cbd5e1', padding: '4px 12px', borderRadius: '6px', fontSize: '0.85rem', cursor: 'default' }}>
+                    <span key={idx} className="tech-badge-item chip">
                       {tech}
                     </span>
                   ))}

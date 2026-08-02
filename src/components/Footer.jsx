@@ -1,8 +1,29 @@
-import React, { useEffect } from 'react';
-import { FaEnvelope, FaFacebook, FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { FaEnvelope, FaFacebook, FaGithub, FaLinkedinIn, FaArrowUp } from 'react-icons/fa';
 
 export default function Footer() {
-  // Pure Purple Synthwave Interactive CSS effects inject karne ke liye
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 400);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Smooth scroll handler function
+  const handleNavClick = (e, targetId) => {
+    e.preventDefault();
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      // Agar direct section id na mile to window url hash change kardega
+      window.location.hash = targetId;
+    }
+  };
+
   useEffect(() => {
     const styleSheet = document.createElement("style");
     styleSheet.type = "text/css";
@@ -12,17 +33,17 @@ export default function Footer() {
         text-decoration: none;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         display: inline-block;
+        cursor: pointer;
       }
       .footer-link:hover {
         color: var(--primary-color) !important;
-        text-shadow: 0 0 8px rgba(217, 70, 239, 0.5);
         transform: translateX(5px);
       }
       .social-box {
         width: 42px;
         height: 42px;
-        background: var(--glass-bg);
-        border: 1px solid var(--glass-border);
+        background: var(--surface-color);
+        border: 1px solid var(--border-color);
         border-radius: 10px;
         display: flex;
         align-items: center;
@@ -32,11 +53,11 @@ export default function Footer() {
         transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       }
       .social-box:hover {
-        background: rgba(139, 92, 246, 0.1) !important;
+        background: rgba(var(--primary-rgb), 0.1) !important;
         border-color: var(--primary-color) !important;
         color: var(--primary-color) !important;
         transform: translateY(-4px);
-        box-shadow: 0 5px 15px rgba(217, 70, 239, 0.3), 0 0 10px rgba(139, 92, 246, 0.2);
+        box-shadow: 0 8px 18px -6px rgba(var(--primary-rgb), 0.35);
       }
     `;
     document.head.appendChild(styleSheet);
@@ -44,9 +65,10 @@ export default function Footer() {
   }, []);
 
   return (
+    <>
     <footer style={{ 
       background: 'var(--bg-color)', 
-      color: 'var(--text-color)', /* Fixed here with quotes */
+      color: 'var(--text-color)', 
       borderTop: '1px solid var(--glass-border)', 
       padding: '60px 6% 30px 6%', 
       position: 'relative', 
@@ -74,13 +96,14 @@ export default function Footer() {
               display: 'flex', 
               alignItems: 'center', 
               justifyContent: 'center', 
-              fontWeight: 'bold', 
-              fontSize: '1.2rem', 
+              fontWeight: 700, 
+              fontFamily: 'var(--font-mono)',
+              fontSize: '1.1rem', 
               color: '#fff' 
             }}>
               A
             </div>
-            <span style={{ fontSize: '1.4rem', fontWeight: 700, letterSpacing: '-0.5px' }}>Alamgeer</span>
+            <span style={{ fontSize: '1.3rem', fontWeight: 700, fontFamily: 'var(--font-heading)', letterSpacing: '-0.5px', color: 'var(--text-color)' }}>Alamgeer</span>
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6', margin: 0, maxWidth: '320px' }}>
             Passionate Frontend Developer building modern, responsive, and elegant web experiences. Currently on the path to becoming a full MERN Stack developer.
@@ -89,20 +112,20 @@ export default function Footer() {
 
         {/* Column 2: Quick Links */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-          <h4 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: '#fff' }}>Quick Links</h4>
+          <h4 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: 'var(--text-color)' }}>Quick Links</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem' }}>
-            <a href="#home" className="footer-link">Home</a>
-            <a href="#about" className="footer-link">About</a>
-            <a href="#skills" className="footer-link">Skills</a>
-            <a href="#projects" className="footer-link">Projects</a>
-            <a href="#resume" className="footer-link">Resume</a>
-            <a href="#contact" className="footer-link">Contact</a>
+            <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="footer-link">Home</a>
+            <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="footer-link">About</a>
+            <a href="#skills" onClick={(e) => handleNavClick(e, 'skills')} className="footer-link">Skills</a>
+            <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className="footer-link">Projects</a>
+            <a href="#resume" onClick={(e) => handleNavClick(e, 'resume')} className="footer-link">Resume</a>
+            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="footer-link">Contact</a>
           </div>
         </div>
 
         {/* Column 3: Social/Connect */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-          <h4 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: '#fff' }}>Connect</h4>
+          <h4 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: 'var(--text-color)' }}>Connect</h4>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {/* GitHub */}
             <a href="https://github.com/ageer110243-hash" target="_blank" rel="noreferrer" className="social-box" title="GitHub">
@@ -145,5 +168,17 @@ export default function Footer() {
         </p>
       </div>
     </footer>
+
+    {showBackToTop && (
+      <button
+        onClick={scrollToTop}
+        className="back-to-top-btn"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <FaArrowUp />
+      </button>
+    )}
+    </>
   );
 }

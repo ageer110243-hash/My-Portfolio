@@ -15,17 +15,16 @@ export default function About() {
       }
       .about-interactive-card:hover {
         transform: translateY(-6px) !important;
-        background: rgba(255, 255, 255, 0.04) !important;
-        border-color: #8B5CF6 !important;
-        box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15) !important;
+        border-color: var(--primary-color) !important;
+        box-shadow: 0 14px 30px -14px rgba(var(--primary-rgb), 0.3) !important;
       }
       .soft-skill-badge {
         transition: all 0.3s ease;
       }
       .soft-skill-badge:hover {
-        background: #00E5FF !important;
-        border-color: #00E5FF !important;
-        color: #000 !important;
+        background: var(--accent-color) !important;
+        border-color: var(--accent-color) !important;
+        color: #fff !important;
         transform: scale(1.05);
       }
     `;
@@ -46,80 +45,78 @@ export default function About() {
   ];
 
   return (
-    <div style={{ background: '#09061f', color: '#fff', minHeight: '100vh', paddingBottom: '80px', animation: 'fadeInUp 0.8s ease-out', overflowX: 'hidden' }}>
-      
-      {/* 💻 Main About Block Integration */}
+    <div style={{ background: 'var(--bg-color)', color: 'var(--text-color)', minHeight: '100vh', paddingBottom: '80px', animation: 'fadeInUp 0.8s ease-out', overflowX: 'hidden' }}>
+
+      {/* Main About Block */}
       <AboutSection />
 
-      {/* 📊 Additional Premium Academic Metrics Grid */}
-      <div style={{ padding: '0 6%', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-        
-        {/* Quick Stats Grid with dynamic card borders */}
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', 
-          gap: '20px', 
+      {/* Additional stats + roadmap */}
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+
+        {/* Quick Stats */}
+        <div className="glass-card" style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gap: '20px',
           marginBottom: '60px',
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
-          borderRadius: '20px',
           padding: '40px 20px',
           textAlign: 'center'
         }}>
           {stats.map((stat, i) => (
             <div key={i}>
-              <h3 style={{ fontSize: '2.5rem', color: '#00E5FF', fontWeight: 800, margin: '0 0 5px 0' }}>{stat.matrix}</h3>
-              <p style={{ color: '#94A3B8', margin: 0, fontSize: '0.95rem' }}>{stat.label}</p>
+              <h3 style={{ fontSize: '2.4rem', color: 'var(--accent-color)', fontWeight: 800, margin: '0 0 5px 0' }}>{stat.matrix}</h3>
+              <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>{stat.label}</p>
             </div>
           ))}
         </div>
 
-        {/* Dynamic Responsive Split: Journey, Education & Roadmap */}
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
+        {/* Education & Roadmap */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '40px',
-          alignItems: 'start'
+          alignItems: 'start',
+          paddingBottom: '20px'
         }}>
-          
-          {/* Left Column: Education Tracks & Soft Skills Info */}
+
+          {/* Left Column: Education & Soft Skills */}
           <div>
-            <h3 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '20px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              🎓 Education & Path
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '20px', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              🎓 Education &amp; Path
             </h3>
-            <div className="about-interactive-card" style={{ background: 'rgba(255, 255, 255, 0.01)', border: '1px solid rgba(255, 255, 255, 0.05)', borderLeft: '4px solid #8B5CF6', padding: '24px', borderRadius: '0 16px 16px 0', marginBottom: '20px' }}>
-              <h4 style={{ margin: '0 0 6px 0', color: '#fff', fontSize: '1.1rem' }}>Information Technology (IT) Student</h4>
-              <p style={{ margin: '0 0 12px 0', color: '#8B5CF6', fontSize: '0.88rem', fontWeight: 600 }}>University Track</p>
-              <p style={{ margin: 0, color: '#94A3B8', fontSize: '0.95rem', lineHeight: '1.6' }}>
+            <div className="about-interactive-card surface-panel" style={{ borderLeft: '4px solid var(--primary-color)', padding: '24px', borderRadius: '0 16px 16px 0', marginBottom: '20px' }}>
+              <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-color)', fontSize: '1.05rem' }}>Information Technology (IT) Student</h4>
+              <p style={{ margin: '0 0 12px 0', color: 'var(--primary-color)', fontSize: '0.85rem', fontWeight: 600 }}>University Track</p>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: '1.6' }}>
                 Gaining deep knowledge of Computer Networks, Data Structures, and Core Programming concepts to build optimized backend systems.
               </p>
             </div>
-            
-            <h3 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '20px', marginTop: '35px', color: '#fff' }}>
+
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '20px', marginTop: '35px', color: 'var(--text-color)' }}>
               🌟 Soft Skills Focus
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               {["Problem Solving", "Team Collaboration", "Adaptability", "Time Management", "Critical Thinking"].map((skill, idx) => (
-                <span key={idx} className="soft-skill-badge" style={{ background: 'rgba(139, 92, 246, 0.08)', border: '1px solid rgba(139, 92, 246, 0.2)', color: '#C084FC', padding: '8px 16px', borderRadius: '20px', fontSize: '0.88rem', fontWeight: 500, cursor: 'default' }}>
+                <span key={idx} className="soft-skill-badge" style={{ background: 'rgba(var(--primary-rgb), 0.08)', border: '1px solid rgba(var(--primary-rgb), 0.2)', color: 'var(--primary-color)', padding: '8px 16px', borderRadius: '20px', fontSize: '0.85rem', fontWeight: 500, cursor: 'default' }}>
                   {skill}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Roadmap Tracker cards */}
+          {/* Right Column: Roadmap */}
           <div>
-            <h3 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: '20px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '20px', color: 'var(--text-color)', display: 'flex', alignItems: 'center', gap: '10px' }}>
               🗺️ Learning Roadmap
             </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
               {roadmap.map((step, index) => (
-                <div key={index} className="about-interactive-card" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)', borderRadius: '16px', padding: '20px' }}>
+                <div key={index} className="about-interactive-card glass-card" style={{ padding: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '10px' }}>
-                    <span style={{ fontSize: '0.75rem', background: '#00E5FF', color: '#000', padding: '3px 10px', borderRadius: '6px', fontWeight: 700 }}>{step.phase}</span>
-                    <h5 style={{ margin: 0, color: '#fff', fontSize: '1.05rem', fontWeight: 600 }}>{step.title}</h5>
+                    <span style={{ fontSize: '0.72rem', background: 'var(--accent-color)', color: '#fff', padding: '3px 10px', borderRadius: '6px', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>{step.phase}</span>
+                    <h5 style={{ margin: 0, color: 'var(--text-color)', fontSize: '1.02rem', fontWeight: 600 }}>{step.title}</h5>
                   </div>
-                  <p style={{ margin: 0, color: '#94A3B8', fontSize: '0.9rem', lineHeight: '1.5' }}>{step.desc}</p>
+                  <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.5' }}>{step.desc}</p>
                 </div>
               ))}
             </div>

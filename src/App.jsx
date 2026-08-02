@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 import './styles/main.css';
 import Loader from './components/Loader';
@@ -22,6 +24,10 @@ export default function App() {
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1500);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
   }, []);
 
   return (
