@@ -1,93 +1,105 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedin, FaPaperPlane } from 'react-icons/fa';
+import { profile } from '../data/portfolioData';
+
+const CONTACT_INFO = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <FaEnvelope /> },
+  { label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, icon: <FaPhone /> },
+  { label: "Location", value: profile.location, icon: <FaMapMarkerAlt /> },
+  { label: "GitHub", value: profile.githubLabel, href: profile.github, icon: <FaGithub /> },
+  { label: "LinkedIn", value: profile.linkedinLabel, href: profile.linkedin, icon: <FaLinkedin /> },
+];
+
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
 
 export default function ContactSection() {
-  const contactInfo = [
-    { label: "EMAIL", value: "ageer110243@gmail.com", icon: <FaEnvelope /> },
-    { label: "PHONE", value: "+92 306 3230434", icon: <FaPhone /> },
-    { label: "LOCATION", value: "Pakistan", icon: <FaMapMarkerAlt /> },
-    { label: "GITHUB", value: " github.com/ageer110243-hash", icon: <FaGithub /> },
-    { label: "LINKEDIN", value: "alam geer", icon: <FaLinkedin /> },
-  ];
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [sent, setSent] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  // Backend nahi hai, isliye user ka email app pre-filled message ke saath khul jata hai
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(form.subject || `Portfolio inquiry from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setForm(EMPTY_FORM);
+  };
 
   return (
-    <section id="contact" className="section" style={{ background: 'var(--bg-secondary)' }}>
+    <section id="contact" className="section section-alt">
       <div className="container">
-        <div className="section-header center">
-          <span className="section-tag"><span className="tag-bracket">{'<'}</span>Contact<span className="tag-bracket">{' />'}</span></span>
-          <h2 className="section-title">Let's Work Together</h2>
-          <p className="section-lede">Have a project in mind or just want to say hi? My inbox is always open.</p>
+        <div className="section-head" data-aos="fade-up">
+          <span className="section-badge">Get In Touch</span>
+          <h2 className="section-title">Let's Work <span className="gradient-text">Together</span></h2>
+          <p className="section-subtitle">Have a project in mind or just want to say hi? My inbox is always open.</p>
         </div>
 
-        {/* Main Grid Wrapper */}
-        <div className="contact-grid-layout" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '30px', alignItems: 'start' }}>
-
-          {/* LEFT SIDE: INPUT FORM */}
-          <div className="glass-card" style={{ padding: '36px' }}>
-            <form onSubmit={(e) => e.preventDefault()} style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="field-label">Name</label>
-                <input type="text" placeholder="Your full name" className="field-input" />
+        <div className="contact-grid">
+          <div className="card" data-aos="fade-right">
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="field-row">
+                <div className="field">
+                  <label htmlFor="c-name">Name</label>
+                  <input id="c-name" name="name" className="input" placeholder="Your full name" value={form.name} onChange={handleChange} required />
+                </div>
+                <div className="field">
+                  <label htmlFor="c-email">Email</label>
+                  <input id="c-email" name="email" type="email" className="input" placeholder="your@email.com" value={form.email} onChange={handleChange} required />
+                </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="field-label">Email</label>
-                <input type="email" placeholder="your@email.com" className="field-input" />
+              <div className="field">
+                <label htmlFor="c-subject">Subject</label>
+                <input id="c-subject" name="subject" className="input" placeholder="Project inquiry" value={form.subject} onChange={handleChange} />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="field-label">Subject</label>
-                <input type="text" placeholder="Project inquiry" className="field-input" />
+              <div className="field">
+                <label htmlFor="c-message">Message</label>
+                <textarea id="c-message" name="message" rows="5" className="input" placeholder="Tell me about your project..." value={form.message} onChange={handleChange} required />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="field-label">Message</label>
-                <textarea placeholder="Tell me about your project..." rows="5" className="field-input" style={{ resize: 'none' }}></textarea>
-              </div>
-
-              <button type="submit" className="btn-premium" style={{ padding: '15px', width: '100%' }}>
+              <button type="submit" className="btn btn-primary btn-block">
                 <FaPaperPlane /> Send Message
               </button>
+              {sent && <p className="form-note">Thanks! Your email app should open with the message ready to send.</p>}
             </form>
           </div>
 
-          {/* RIGHT SIDE: INFO CARDS */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {contactInfo.map((info, idx) => (
-              <motion.div
-                whileHover={{ x: 6 }}
-                key={idx}
-                className="glass-card"
-                style={{ display: 'flex', alignItems: 'center', gap: '18px', padding: '20px 24px' }}
-              >
-                <div style={{ background: 'rgba(var(--accent-rgb), 0.1)', border: '1px solid rgba(var(--accent-rgb), 0.2)', padding: '13px', borderRadius: '12px', fontSize: '1.2rem', color: 'var(--accent-color)', display: 'flex' }}>
-                  {info.icon}
-                </div>
-
-                <div>
-                  <div className="field-label" style={{ marginBottom: '4px' }}>
-                    {info.label}
+          <div className="info-list">
+            {CONTACT_INFO.map((info, idx) => {
+              const content = (
+                <>
+                  <span className="info-icon">{info.icon}</span>
+                  <div style={{ minWidth: 0 }}>
+                    <small>{info.label}</small>
+                    <strong>{info.value}</strong>
                   </div>
-                  <div style={{ fontSize: '1rem', color: 'var(--text-color)', fontWeight: 500, fontFamily: 'var(--font-heading)' }}>
-                    {info.value}
-                  </div>
+                </>
+              );
+              return info.href ? (
+                <a
+                  key={info.label}
+                  href={info.href}
+                  className="card info-card"
+                  target={info.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  data-aos="fade-left"
+                  data-aos-delay={idx * 60}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={info.label} className="card info-card" data-aos="fade-left" data-aos-delay={idx * 60}>
+                  {content}
                 </div>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
-
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 868px) {
-          .contact-grid-layout {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

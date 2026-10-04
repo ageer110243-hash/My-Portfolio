@@ -1,4 +1,3 @@
-import React from 'react';
 import ProductSection from '../components/ProductSection';
 
 // The /projects route renders the same Projects section used on the
